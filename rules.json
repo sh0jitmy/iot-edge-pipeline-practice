@@ -1,0 +1,12 @@
+{
+  "id": "passthrough",
+  "sql": "SELECT * FROM sensor_stream",
+  "actions": [
+    {
+      "rest": {
+        "url": "http://host.docker.internal:8080/ingest",
+        "method": "post"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+version: '3'
+
+services:
+  mqtt:
+    image: eclipse-mosquitto
+    ports:
+      - "1883:1883"
+
+  ekuiper:
+    image: lfedge/ekuiper:latest
+    environment:
+      - MQTT_SOURCE__DEFAULT__SERVER=tcp://mqtt:1883
+    ports:
+      - "9081:9081"
+    depends_on:
+      - mqtt
